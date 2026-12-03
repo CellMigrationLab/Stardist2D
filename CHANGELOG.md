@@ -3,6 +3,18 @@
 StarDist2D is a LabConstrictor port of the ZeroCostDL4Mic StarDist 2D notebook, version 1.20.8.
 Every intentional difference from 1.20.8 is listed here under **Differences from ZeroCostDL4Mic 1.20.8**.
 
+## 1.2.2 (2026-12-03)
+
+### Changed
+- Template 0.1.44:
+  - the installer installs LabConstrictor-Tools v0.3.0-alpha.5, whose worker exits as soon as Fiji, napari or QuPath
+    closes it, so no run waits 10 s for it;
+  - the installer refuses menuinst 2.5.2, which broke the app's shortcuts;
+  - the requirements and lock scripts are the template's current ones.
+- A test case for *Segment a folder* (both images of a folder), so the Fiji and napari audits run it.
+- The notebook builder reads the template guide's version cell with or without a language after the code fence
+  (template 0.1.40 writes it as `python`).
+
 ## 1.2.1 (2026-11-14)
 
 ### Changed
