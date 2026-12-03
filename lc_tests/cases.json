@@ -113,6 +113,29 @@
  },
  {
   "tool": "segment_folder",
+  "comment": "segments both images of a folder; the outputs go to fixtures/segmented (ignored by git)",
+  "inputs": {
+   "input_folder": "fixtures/folder",
+   "output_folder": "fixtures/segmented"
+  },
+  "expect": {
+   "results": {
+    "object_counts": {
+     "rows": 2,
+     "columns": [
+      "image",
+      "objects"
+     ]
+    },
+    "summary": {
+     "contains": "Segmented **2** images"
+    }
+   },
+   "max_seconds": 300
+  }
+ },
+ {
+  "tool": "segment_folder",
   "inputs": {
    "input_folder": "fixtures/folder",
    "output_folder": "fixtures/folder"

@@ -209,3 +209,6 @@ __marimo__/
 # Models written by the training tool's test cases (lc_tests/cases.json)
 lc_tests/fixtures/train/models/*
 !lc_tests/fixtures/train/models/.gitkeep
+# Label images, ROI zips and counts written by the segment_folder test case (lc_tests/cases.json)
+lc_tests/fixtures/segmented/*
+!lc_tests/fixtures/segmented/.gitkeep
