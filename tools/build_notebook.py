@@ -134,7 +134,11 @@ def title_of(source: str, default: str) -> str:
 def version_cell() -> str:
     """Return the template's version cell (``.tools/docs/notebook_upload.md``) with this notebook's name and version."""
     text = (ROOT / ".tools" / "docs" / "notebook_upload.md").read_text(encoding="utf-8")
-    snippet = text.split("```\n", 2)[1]
+    # the guide's first fenced block, with or without a language after the fence
+    block = re.search(r"^```[A-Za-z]*\n(.*?)^```", text, re.M | re.S)
+    if block is None:
+        raise ValueError(".tools/docs/notebook_upload.md has no fenced code block (the version cell)")
+    snippet = block.group(1)
     snippet = snippet.replace('current_version = "0.0.1"', f'current_version = "{VERSION}"')
     snippet = re.sub(r'notebook_name = "Notebook_template".*', f'notebook_name = "{NOTEBOOK_NAME}"', snippet)
     return "# @title Notebook version\n" + snippet.split("\n", 1)[1].rstrip() + "\n"
