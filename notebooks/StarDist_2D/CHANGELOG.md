@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.2.2] - 2026-12-03
+
+### Changed
+- Version updated from 1.2.1 to 1.2.2
+
+**Commit Details:**
+- Hash: [`d41e9c9e`](https://github.com/CellMigrationLab/Stardist2D/commit/d41e9c9eb3fd7ec7515fa71d6b60661bcf57f296)
+- Author: guijacquemet
+- Date: 2026-12-03 13:58:56 +0000
+- Message: 1.2.2: template 0.1.44 (Tools v0.3.0-alpha.5, menuinst !=2.5.2) and the segment_folder case (#20)
+
+---
 ## [1.2.1] - 2026-11-14
 
 ### Changed
