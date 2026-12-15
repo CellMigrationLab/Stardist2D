@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.2.3] - 2026-12-15
+
+### Changed
+- Version updated from 1.2.2 to 1.2.3
+
+**Commit Details:**
+- Hash: [`64ac024d`](https://github.com/CellMigrationLab/Stardist2D/commit/64ac024d8cfc7708a2b0c50aa2a8e1d744bb772a)
+- Author: Iván Hidalgo
+- Date: 2026-12-15 12:59:22 +0200
+- Message: Update TF_ENABLE_ONEDNN_OPTS to 0
+
+---
 ## [1.2.2] - 2026-12-03
 
 ### Changed
