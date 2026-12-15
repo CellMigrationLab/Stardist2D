@@ -3,6 +3,15 @@
 StarDist2D is a LabConstrictor port of the ZeroCostDL4Mic StarDist 2D notebook, version 1.20.8.
 Every intentional difference from 1.20.8 is listed here under **Differences from ZeroCostDL4Mic 1.20.8**.
 
+## 1.2.3 (unreleased)
+
+### Fixed
+- **Prediction on Windows takes seconds instead of minutes.** On Windows, TensorFlow's oneDNN optimisations made
+  StarDist's network take about two minutes per 1024x1024 image on an Intel Core Ultra laptop, against under a second
+  without them (section 6.1 took about 3 seconds for two images on macOS and Linux). `import stardist2d` now sets
+  `TF_ENABLE_ONEDNN_OPTS=0` on Windows before TensorFlow loads, so the notebook and the Fiji, napari and QuPath tools
+  all get it. A value someone set themselves is kept; macOS and Linux are unchanged.
+
 ## 1.2.2 (2026-12-03)
 
 ### Changed
