@@ -6,15 +6,24 @@ CSBDeep's ``export_SavedModel`` raises ``NotImplementedError``, which breaks the
 BioImage Model Zoo export. CSBDeep reads the variable when it is imported, and no
 LabConstrictor host (Fiji, napari, QuPath) sets it for the worker, so the package sets
 it on import.
+
+On Windows the package also turns off TensorFlow's oneDNN optimisations
+(``TF_ENABLE_ONEDNN_OPTS=0``), also before TensorFlow loads: with them, on an Intel Core
+Ultra 5 125U laptop, the network took about two minutes per 1024x1024 image instead of
+under a second.
 """
 
 from __future__ import annotations
 
 import os
+import platform
 import sys
 
 LEGACY_KERAS_VARIABLE = "TF_USE_LEGACY_KERAS"
 """The environment variable TensorFlow and CSBDeep read to choose Keras 2 (``tf-keras``)."""
+
+ONEDNN_VARIABLE = "TF_ENABLE_ONEDNN_OPTS"
+"""The environment variable TensorFlow reads, when it loads, to use or skip its oneDNN CPU optimisations."""
 
 
 class KerasBackendError(RuntimeError):
@@ -28,6 +37,18 @@ def use_legacy_keras() -> None:
     it knows the BioImage Model Zoo export will not work.
     """
     os.environ.setdefault(LEGACY_KERAS_VARIABLE, "1")
+
+
+def turn_off_onednn_on_windows(system: str | None = None) -> None:
+    """Turn off TensorFlow's oneDNN optimisations on Windows, unless the person chose explicitly.
+
+    On an Intel Core Ultra 5 125U (Windows 11, TensorFlow 2.20.0) StarDist's network took 118-153 s on a
+    1024x1024 image with oneDNN and 0.6 s without. macOS on Apple Silicon does not use oneDNN; Linux and
+    other systems keep TensorFlow's default. An explicit ``TF_ENABLE_ONEDNN_OPTS`` is respected
+    (``setdefault``). *system* is :func:`platform.system`'s answer, given only by tests.
+    """
+    if (system or platform.system()) == "Windows":
+        os.environ.setdefault(ONEDNN_VARIABLE, "0")
 
 
 def check_keras_backend() -> None:
