@@ -11,6 +11,8 @@ conclusion_text: Thank you! You have successfully installed StarDist2D 1.2.3.
 keep_pkgs: false
 register_python: false
 initialize_conda: false
+uninstall_name: "StarDist2D"
+company: "CellMigrationLab"
 extra_files:
 - .tools/meta/src_change.yaml: StarDist2D/src_change.yaml
 - app/bash_bat_scripts/pre_uninstall.sh: pre_uninstall.sh
